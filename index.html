@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Mother's Day | Special Video Tribute</title>
+  <meta name="description" content="A special Mother's Day video tribute and interactive greeting page dedicated to celebrating the extraordinary mothers in our lives.">
+  <meta property="og:title" content="Happy Mother's Day | Special Video Tribute">
+  <meta property="og:description" content="Watch our heartfelt Mother's Day tribute video and send loving wishes.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Floating Particle Animation Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="app-container">
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar" id="top-nav">
+      <a href="#" class="nav-brand">
+        <i class="fa-solid fa-heart"></i>
+        <span>Mother's Day Tribute</span>
+      </a>
+      <div class="nav-actions">
+        <button class="btn-icon" id="btn-audio-toggle" title="Play Ambient Music">
+          <i class="fa-solid fa-music"></i>
+        </button>
+        <button class="btn-icon" id="btn-hug-launcher" title="Send Floating Hearts">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-badge">
+        <i class="fa-solid fa-sparkles"></i>
+        <span>Dedicated to Mom</span>
+      </div>
+      <h1 class="hero-title">Happy Mother's Day!</h1>
+      <p class="hero-subtitle">
+        Celebrating the warmth, unconditional love, and gentle strength of the extraordinary mothers who make the world a brighter, sweeter place.
+      </p>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- Featured Video Tribute Player -->
+      <section class="video-section" id="tribute-video">
+        <div class="video-container-card">
+          <div class="video-card-header">
+            <div class="video-title-group">
+              <div class="video-icon-tag">
+                <i class="fa-solid fa-film"></i>
+              </div>
+              <h2 class="video-title-text">A Special Tribute for Mom</h2>
+            </div>
+            <div class="video-status-badge">
+              <span class="live-dot"></span>
+              <span>Mother's Day Video</span>
+            </div>
+          </div>
+
+          <!-- Video Player Box -->
+          <div class="player-wrapper" id="player-wrapper">
+            <video id="main-video" preload="metadata" playsinline loop poster="">
+              <source src="video.mp4" type="video/mp4">
+              Your browser does not support HTML5 video player.
+            </video>
+
+            <!-- Custom Play Button Overlay -->
+            <button class="video-overlay-play" id="overlay-play-btn" aria-label="Play Video">
+              <i class="fa-solid fa-play"></i>
+            </button>
+
+            <!-- Custom Video Controls -->
+            <div class="custom-controls" id="custom-controls">
+              <div class="progress-bar-container" id="progress-bar-container">
+                <div class="progress-filled" id="progress-filled"></div>
+              </div>
+              <div class="controls-row">
+                <div class="left-ctrls">
+                  <button class="ctrl-btn" id="ctrl-play-pause" title="Play/Pause">
+                    <i class="fa-solid fa-play"></i>
+                  </button>
+                  <button class="ctrl-btn" id="ctrl-mute" title="Mute/Unmute">
+                    <i class="fa-solid fa-volume-high"></i>
+                  </button>
+                  <span class="time-display" id="time-display">0:00 / 0:00</span>
+                </div>
+                <div class="right-ctrls">
+                  <button class="ctrl-btn" id="ctrl-fullscreen" title="Full Screen">
+                    <i class="fa-solid fa-expand"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Action Bar -->
+          <div class="video-action-bar">
+            <button class="btn-primary" id="btn-replay-video">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Watch From Start</span>
+            </button>
+            <button class="btn-secondary" id="btn-share-tribute">
+              <i class="fa-solid fa-share-nodes"></i>
+              <span>Share Tribute</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loving Note / Letter Card -->
+      <section class="letter-section" id="tribute-letter">
+        <div class="letter-card">
+          <div class="letter-header">
+            <h2 class="letter-title">Dearest <span id="mom-name-display">Mom</span>,</h2>
+            <div class="name-editor">
+              <label for="name-input">To:</label>
+              <input type="text" id="name-input" class="name-input" value="Mom" maxlength="20">
+            </div>
+          </div>
+          <div class="letter-body">
+            <p>
+              Thank you for every gentle hug when things were tough, every word of encouragement when doubt crept in, and every sacrifice you so quietly made to give us your very best.
+            </p>
+            <p>
+              Your love is the foundation of our strength and the warmest shelter we will ever know. Today, and every single day, we celebrate you!
+            </p>
+          </div>
+          <div class="signature">
+            With endless love ❤️
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 Reasons Why Mom is Amazing -->
+      <section class="reasons-section" id="reasons-grid">
+        <h2 class="section-title">Why You Are So Loved</h2>
+        <p class="section-subtitle">Click on any card to send extra hearts & warmth!</p>
+
+        <div class="reasons-grid">
+          <div class="reason-card" data-reason="love">
+            <div class="reason-icon"><i class="fa-solid fa-heart"></i></div>
+            <h3>Unconditional Love</h3>
+            <p>A constant, comforting love that forgives every mistake and shines through all moments.</p>
+          </div>
+
+          <div class="reason-card" data-reason="patience">
+            <div class="reason-icon"><i class="fa-solid fa-seedling"></i></div>
+            <h3>Infinite Patience</h3>
+            <p>Guiding us with infinite grace, listening thoughtfully, and always nurturing our dreams.</p>
+          </div>
+
+          <div class="reason-card" data-reason="warmth">
+            <div class="reason-icon"><i class="fa-solid fa-house-chimney-heart"></i></div>
+            <h3>Warmth of Home</h3>
+            <p>Making everywhere feel safe, cozy, and filled with delicious comfort and laughter.</p>
+          </div>
+
+          <div class="reason-card" data-reason="wisdom">
+            <div class="reason-icon"><i class="fa-solid fa-lightbulb"></i></div>
+            <h3>Endless Wisdom</h3>
+            <p>Always knowing the right thing to say when life gets tricky, giving timeless advice.</p>
+          </div>
+
+          <div class="reason-card" data-reason="strength">
+            <div class="reason-icon"><i class="fa-solid fa-shield-heart"></i></div>
+            <h3>Silent Strength</h3>
+            <p>Facing challenges with quiet resilience and teaching us to stand brave and strong.</p>
+          </div>
+
+          <div class="reason-card" data-reason="hero">
+            <div class="reason-icon"><i class="fa-solid fa-crown"></i></div>
+            <h3>Everyday Hero</h3>
+            <p>Doing a million acts of kindness without ever expecting anything in return.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Wish Wall -->
+      <section class="wish-wall-section" id="wish-wall">
+        <h2 class="section-title">Mother's Day Wish Wall</h2>
+        <p class="section-subtitle">Leave your own sweet wish or message on the wall!</p>
+
+        <div class="wish-input-box">
+          <input type="text" id="wish-input" class="wish-input" placeholder="Type your heartfelt wish for Mom here..." maxlength="120">
+          <button class="btn-primary" id="btn-add-wish">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Post Wish</span>
+          </button>
+        </div>
+
+        <div class="wishes-container" id="wishes-container">
+          <div class="wish-chip">
+            <i class="fa-solid fa-quote-left"></i>
+            <span>Happy Mother's Day to the sweetest mom in the whole world! 🌸</span>
+          </div>
+          <div class="wish-chip">
+            <i class="fa-solid fa-quote-left"></i>
+            <span>Thank you for all your delicious cooking, endless warmth, and cozy hugs! 💖</span>
+          </div>
+          <div class="wish-chip">
+            <i class="fa-solid fa-quote-left"></i>
+            <span>Wishing you a beautiful day filled with joy, peace, and relaxation! ✨</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Created with ❤️ for Mother's Day • Hosted on <a href="https://github.com/log210788/mothersday" target="_blank">GitHub Pages</a></p>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript App Engine -->
+  <script src="script.js"></script>
+</body>
+</html>
